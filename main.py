@@ -100,25 +100,24 @@ def main() -> None:
         print_menu()
         try:
             choice = input("Enter your choice (1-6): ").strip()
+            if choice == "1":
+                handle_set_text(cs)
+            elif choice == "2":
+                handle_display_text(cs)
+            elif choice == "3":
+                handle_find_substring(cs)
+            elif choice == "4":
+                handle_replace_first(cs)
+            elif choice == "5":
+                handle_replace_all(cs)
+            elif choice == "6":
+                print("Exiting Find and Replace Utility. Goodbye!")
+                break
+            else:
+                print("Invalid choice. Please enter a number between 1 and 6.")
         except (EOFError, KeyboardInterrupt):
             print("\nExiting Find and Replace Utility. Goodbye!")
             break
-
-        if choice == "1":
-            handle_set_text(cs)
-        elif choice == "2":
-            handle_display_text(cs)
-        elif choice == "3":
-            handle_find_substring(cs)
-        elif choice == "4":
-            handle_replace_first(cs)
-        elif choice == "5":
-            handle_replace_all(cs)
-        elif choice == "6":
-            print("Exiting Find and Replace Utility. Goodbye!")
-            break
-        else:
-            print("Invalid choice. Please enter a number between 1 and 6.")
 
 
 if __name__ == "__main__":

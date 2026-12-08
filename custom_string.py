@@ -54,8 +54,25 @@ class CustomString:
         return indices
 
     def count_occurrences(self, pattern: str) -> int:
-        """Return the number of times `pattern` appears in the text."""
-        return len(self.find_all(pattern))
+        """Return the number of times `pattern` appears in the text.
+
+        Counts overlapping matches by checking each possible start index.
+        """
+        n = len(self._chars)
+        m = len(pattern)
+        if m == 0 or m > n:
+            return 0
+
+        count = 0
+        for i in range(n - m + 1):
+            matched = True
+            for j in range(m):
+                if self._chars[i + j] != pattern[j]:
+                    matched = False
+                    break
+            if matched:
+                count += 1
+        return count
 
     def _find_first_index(self, pattern: str) -> int:
         """Return the starting index of the first occurrence, or -1 if not found."""

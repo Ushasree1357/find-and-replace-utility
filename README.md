@@ -10,7 +10,7 @@ The core `CustomString` class (in `custom_string.py`) stores text internally as 
 
 - `custom_string.py` — `CustomString` class with manual search and replace algorithms.
 - `main.py` — Interactive menu-driven CLI (`while` loop with 6 options and input validation).
-- `test_custom_string.py` — Runnable test suite covering 8 normal and edge-case scenarios.
+- `test_custom_string.py` — Runnable expected-versus-actual test suite covering 10 normal and edge-case scenarios.
 - `REPORT.md` — Structured 4–6 page academic report draft.
 
 ## How to Run
@@ -22,7 +22,7 @@ python3 main.py
 
 ### Run the test suite
 ```bash
-python3 test_custom_string.py
+python3 test_utility.py
 ```
 
 ## Sample Run
@@ -57,7 +57,7 @@ Updated text: "core structures and data algorithms"
 Enter your choice (1-6): 5
 Enter substring to replace: a
 Enter replacement string: @
-Replaced 3 occurrence(s).
+Replaced 4 occurrence(s).
 Updated text: "core structures @nd d@t@ @lgorithms"
 
 Enter your choice (1-6): 6

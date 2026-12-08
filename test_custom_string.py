@@ -1,6 +1,11 @@
 """Test suite for CustomString covering normal and edge-case scenarios."""
 
+import io
+from contextlib import redirect_stdout
+from unittest.mock import patch
+
 from custom_string import CustomString
+from main import main as run_cli
 
 
 def run_test(name: str, expected, actual) -> bool:
@@ -117,6 +122,35 @@ def main() -> None:
             "TC8: Replace all with empty string (deletion)",
             (2, "-bar-"),
             (del_count, cs8.get_text()),
+        )
+    )
+
+    # 9. Menu rejects an invalid choice and remains available
+    output = io.StringIO()
+    with patch("builtins.input", side_effect=["9", "6"]):
+        with redirect_stdout(output):
+            run_cli()
+    results.append(
+        run_test(
+            "TC9: Invalid menu choice followed by Exit",
+            (True, True),
+            (
+                "Invalid choice" in output.getvalue(),
+                "Goodbye" in output.getvalue(),
+            ),
+        )
+    )
+
+    # 10. End-of-input during an operation exits cleanly
+    output = io.StringIO()
+    with patch("builtins.input", side_effect=["1", EOFError]):
+        with redirect_stdout(output):
+            run_cli()
+    results.append(
+        run_test(
+            "TC10: End-of-input while setting text",
+            True,
+            "Goodbye" in output.getvalue(),
         )
     )
 
