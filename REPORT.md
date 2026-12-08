@@ -3,8 +3,8 @@
 **Course:** Data Structures  
 **Program:** VIII B.Tech CSE (AIML)  
 **Submission Date:** December 11, 2026  
-**Student Name:** `[Your Name Here]`  
-**Roll Number:** `[Your Roll Number Here]`  
+**Student Name:** Gowni Ushasree 
+**Roll Number:** 2023BCSE07AED124
 
 ---
 
